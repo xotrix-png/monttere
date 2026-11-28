@@ -302,26 +302,52 @@ export default function Gallery() {
 
       gsap.set(fur, { yPercent: 100 });
       gsap.set(track, { x: 0 });
+      const viewport = section.querySelector(".gallery__viewport");
+      const view = window.visualViewport;
+      const place = () => {
+        if (!viewport) return;
+        const offset = view ? view.offsetTop : 0;
+        const visible = view ? view.height : window.innerHeight;
+        const rect = section.getBoundingClientRect();
+        const panel = viewport.offsetHeight || visible;
+        if (rect.top > 1) {
+          viewport.classList.remove("is-pinned", "is-end");
+          viewport.style.top = "";
+          return;
+        }
+        if (rect.bottom > panel - 1) {
+          viewport.classList.add("is-pinned");
+          viewport.classList.remove("is-end");
+          viewport.style.top = `${Math.round(offset)}px`;
+          return;
+        }
+        viewport.classList.remove("is-pinned");
+        viewport.classList.add("is-end");
+        viewport.style.top = "";
+      };
       const st = ScrollTrigger.create({
         trigger: section,
         start: "top top",
         end: "bottom bottom",
         scrub: 0.3,
         invalidateOnRefresh: true,
-        onToggle: (self) => {
-          track.style.willChange = self.isActive ? "transform" : "auto";
-          fur.style.willChange = self.isActive ? "transform" : "auto";
-        },
         onRefresh: (self) => {
           slideW = measure();
           paint(self.progress);
+          place();
         },
-        onUpdate: (self) => paint(self.progress),
+        onUpdate: (self) => {
+          paint(self.progress);
+          place();
+        },
       });
       tweenRef.current = { scrollTrigger: st };
       paint(st.progress || 0);
+      place();
+      view?.addEventListener("scroll", place);
+      view?.addEventListener("resize", place);
+      window.addEventListener("scroll", place, { passive: true });
 
-      const viewport = section.querySelector(".gallery__viewport");
       let touchX = 0;
       let touchY = 0;
       const onStart = (event) => {
@@ -345,6 +371,11 @@ export default function Gallery() {
       return () => {
         viewport?.removeEventListener("touchstart", onStart);
         viewport?.removeEventListener("touchend", onEnd);
+        view?.removeEventListener("scroll", place);
+        view?.removeEventListener("resize", place);
+        window.removeEventListener("scroll", place);
+        viewport?.classList.remove("is-pinned", "is-end");
+        if (viewport) viewport.style.top = "";
         st.kill();
         tweenRef.current = null;
         section.style.removeProperty("--gallery-run");
