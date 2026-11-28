@@ -424,7 +424,8 @@
   .gallery__slide--eleanor .gallery__photo { object-position: 58% 32%; }
   .gallery__slide--valentino .gallery__photo { object-position: 46% 36%; }
   .gallery__slide--adrian .gallery__photo { object-position: 62% 28%; }
-  .gallery__slide--theodore .gallery__photo { object-position: 22% 48%; }
+  .gallery__slide--theodore .gallery__media--mirror { transform: none; }
+  .gallery__slide--theodore .gallery__photo { object-position: 58% 30%; }
   .gallery__slide--isabelle .gallery__photo { object-position: 58% 22%; }
 
   .gallery__veil { display: none; }
