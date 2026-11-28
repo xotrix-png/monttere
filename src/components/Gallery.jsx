@@ -273,7 +273,7 @@ export default function Gallery() {
 
       const paint = (progress) => {
         const pos = progressToPos(progress);
-        setX(-pos * slideW);
+        setX(Math.round(-pos * slideW));
         const furT = Math.min(
           1,
           Math.max(0, (progress * SCROLL_TOTAL_W - furStart) / FUR_REVEAL_W),
@@ -293,7 +293,7 @@ export default function Gallery() {
         } else if (local > 0.04 && local < 0.42) {
           const t = (local - 0.04) / 0.38;
           setCountA?.(t);
-          setCountX?.(-28 * (1 - t));
+          setCountX?.(Math.round(-28 * (1 - t)));
         } else {
           setCountA?.(1);
           setCountX?.(0);
