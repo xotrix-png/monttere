@@ -38,7 +38,15 @@ function lockViewportUnits() {
   const large = viewportPx("100vh");
   const small = viewportPx("100svh");
   const dynamic = viewportPx("100dvh");
-  const tall = Math.max(viewportPx("100lvh") || 0, large || 0);
+  const seen = Math.max(
+    viewportPx("100lvh") || 0,
+    large || 0,
+    Math.round(window.visualViewport?.height || 0),
+    Math.round(window.innerHeight || 0),
+  );
+  let screenH = Math.round(window.screen?.height || 0);
+  if (!seen || screenH > seen * 1.25) screenH = 0;
+  const tall = Math.max(seen, screenH);
   if (large) root.style.setProperty("--app-h", `${large}px`);
   if (small) root.style.setProperty("--app-svh", `${small}px`);
   if (dynamic) root.style.setProperty("--app-dvh", `${dynamic}px`);

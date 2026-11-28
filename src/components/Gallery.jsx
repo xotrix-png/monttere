@@ -304,10 +304,15 @@ export default function Gallery() {
       gsap.set(track, { x: 0 });
       const viewport = section.querySelector(".gallery__viewport");
       const view = window.visualViewport;
+      let coverH = 0;
       const place = () => {
         if (!viewport) return;
         const offset = view ? view.offsetTop : 0;
-        const visible = view ? view.height : window.innerHeight;
+        const visible = Math.round(Math.max(view?.height || 0, window.innerHeight || 0));
+        if (visible > coverH) {
+          coverH = visible;
+          viewport.style.height = `${coverH}px`;
+        }
         const rect = section.getBoundingClientRect();
         const panel = viewport.offsetHeight || visible;
         if (rect.top > 1) {
