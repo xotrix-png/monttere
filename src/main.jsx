@@ -32,14 +32,17 @@ function lockViewportUnits() {
     root.style.removeProperty("--app-h");
     root.style.removeProperty("--app-svh");
     root.style.removeProperty("--app-dvh");
+    root.style.removeProperty("--app-lvh");
     return;
   }
   const large = viewportPx("100vh");
   const small = viewportPx("100svh");
   const dynamic = viewportPx("100dvh");
+  const tall = Math.max(viewportPx("100lvh") || 0, large || 0);
   if (large) root.style.setProperty("--app-h", `${large}px`);
   if (small) root.style.setProperty("--app-svh", `${small}px`);
   if (dynamic) root.style.setProperty("--app-dvh", `${dynamic}px`);
+  if (tall) root.style.setProperty("--app-lvh", `${tall}px`);
 }
 
 lockViewportUnits();

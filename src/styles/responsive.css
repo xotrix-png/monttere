@@ -362,11 +362,10 @@
     --fur-h: clamp(96px, calc(100vw * 536 / 1920), 150px);
     --fur-hang: 42px;
     --fur-overlap: calc(var(--fur-h) - var(--fur-hang));
-    /* The stage is the tall screen. The small one is only used to keep
-       the words where they were when the browser bar is showing. */
-    --gallery-extra: max(0px, calc(var(--app-h, 100vh) - var(--app-svh, 100svh)));
-    height: calc(var(--gallery-run, 9) * var(--app-svh, 100svh));
-    min-height: calc(var(--gallery-run, 9) * var(--app-h, 100vh));
+    /* Tallest screen, measured once. The browser bar must not resize it. */
+    --gallery-extra: max(0px, calc(var(--app-lvh, var(--app-h, 100lvh)) - var(--app-svh, 100svh)));
+    height: calc(var(--gallery-run, 9) * var(--app-lvh, var(--app-svh, 100svh)));
+    min-height: calc(var(--gallery-run, 9) * var(--app-lvh, var(--app-h, 100vh)));
     padding-bottom: var(--fur-hang);
     overflow-x: clip;
     background: #0a0a0a;
@@ -375,13 +374,28 @@
   .gallery::after { height: calc(var(--fur-hang) + 32px); background: #f3f6f7; }
 
   .gallery__viewport {
-    position: sticky;
+    position: absolute;
     top: 0;
-    /* The short screen left a black band, and the end-of-block fur
-       sat in that band on every horse. Fill the tall screen instead. */
-    height: var(--app-h, 100vh);
+    left: 0;
+    width: 100%;
+    /* Sticky followed the browser bar and left a black band under the
+       picture. This height is frozen, and the script pins the box. */
+    height: var(--app-lvh, var(--app-h, 100lvh));
     overflow: visible;
     display: block;
+    z-index: 2;
+  }
+
+  .gallery__viewport.is-pinned {
+    position: fixed;
+    left: 0;
+    width: 100%;
+  }
+
+  .gallery__viewport.is-end {
+    position: absolute;
+    top: auto;
+    bottom: 0;
   }
 
   .gallery__clip {
